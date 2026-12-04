@@ -1,6 +1,7 @@
 const nextConfig = {
   outputFileTracingIncludes: {
     '/*': ['./lib/generated/prisma/**/*'],
+    '/api/**/*': ['./lib/generated/prisma/**/*'],
   },
 
   webpack: (config) => {

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "prisma generate && next build --webpack",
+    "build": "prisma generate && next build --webpack && mkdir -p .next/server/chunks && cp lib/generated/prisma/libquery_engine-rhel-openssl-3.0.x.so.node .next/server/chunks/",
     "start": "next start",
     "lint": "eslint"
   },

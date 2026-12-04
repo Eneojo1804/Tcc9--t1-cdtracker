@@ -1,3 +1,4 @@
+
 generator client {
   provider      = "prisma-client"
   output        = "../lib/generated/prisma"
@@ -21,19 +22,19 @@ model User {
 }
 
 model Donation {
-  id              String         @id @default(uuid())
-  donorWallet     String
-  donorName       String?
-  amount          String
-  currency        String         @default("ETH")
-  causeId         Int            @default(0)
-  narration       String?
-  transactionHash String         @unique
-  blockNumber     BigInt?
-  status          DonationStatus @default(CONFIRMED)
-  createdAt       DateTime       @default(now())
-  userId          String?
-  user            User?          @relation(fields: [userId], references: [id])
+  id            String   @id @default(uuid())
+  donorWallet   String
+  donorName     String?
+  amount        String
+  currency      String   @default("ETH")
+  causeId       Int      @default(0)
+  narration     String?
+  transactionHash String @unique
+  blockNumber   BigInt?
+  status        DonationStatus @default(CONFIRMED)
+  createdAt     DateTime @default(now())
+  userId        String?
+  user          User?    @relation(fields: [userId], references: [id])
 
   @@index([donorWallet])
   @@index([causeId])
@@ -47,7 +48,7 @@ model Withdrawal {
   amount          String
   currency        String   @default("ETH")
   narration       String?
-  transactionHash String   @unique
+  transactionHash String  @unique
   blockNumber     BigInt?
   createdAt       DateTime @default(now())
 

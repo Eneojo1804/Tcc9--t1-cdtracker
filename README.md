@@ -31,7 +31,7 @@ A transparent, blockchain-powered charity donation tracker built as a capstone p
 
 ## Smart Contract Details
 - **Network:** Ethereum Sepolia Testnet
-- **Contract Address:** `[Insert your deployed 0x... contract address here]`
+- **Contract Address:** "0xf84125195a189d5c239d177c5b10b63c2776621f",`
 
 ---
 

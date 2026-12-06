@@ -1,21 +1,12 @@
-
 const nextConfig = {
   outputFileTracingIncludes: {
-    "/api/donations/verify": [
-      "./lib/generated/prisma/**/*",
-    ],
-    "/api/donations/history": [
-      "./lib/generated/prisma/**/*",
-    ],
-    "/api/charity/withdrawals": [
-      "./lib/generated/prisma/**/*",
-    ],
+    '/*': ['./lib/generated/prisma/**/*'],
   },
 
   webpack: (config) => {
     config.watchOptions = {
       ...config.watchOptions,
-      ignored: ["**/data/**"],
+      ignored: ['**/data/**'],
     };
 
     return config;

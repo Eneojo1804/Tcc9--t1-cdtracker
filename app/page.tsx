@@ -593,7 +593,7 @@ export default function Home() {
   async function handleWithdraw(transferAll = false) {
     if (!account || !isAdministrator) {
       setWithdrawMessage(
-        'Only registered administrators can transfer charity funds.'
+        'Only registered administrators can withdraw charity funds.'
       );
       return;
     }
@@ -610,19 +610,19 @@ export default function Home() {
         '0x0000000000000000000000000000000000000000' ||
       recipient.toLowerCase() === CONTRACT_ADDRESS.toLowerCase()
     ) {
-      setWithdrawMessage('Invalid transfer destination.');
+      setWithdrawMessage('Invalid withdrawal destination.');
       return;
     }
 
     const narration = transferNarration.trim();
 
     if (!narration) {
-      setWithdrawMessage('Please provide a transfer narration.');
+      setWithdrawMessage('Please provide a withdrawal narration.');
       return;
     }
 
     if (new TextEncoder().encode(narration).length > 280) {
-      setWithdrawMessage('Transfer narration must not exceed 280 bytes.');
+      setWithdrawMessage('Withdrawal narration must not exceed 280 bytes.');
       return;
     }
 
@@ -632,12 +632,12 @@ export default function Home() {
       try {
         amountWei = parseEther(withdrawAmount.trim());
       } catch {
-        setWithdrawMessage('Please enter a valid transfer amount.');
+        setWithdrawMessage('Please enter a valid withdrawal amount.');
         return;
       }
 
       if (amountWei <= 0n) {
-        setWithdrawMessage('Transfer amount must be greater than zero.');
+        setWithdrawMessage('Withdrawal amount must be greater than zero.');
         return;
       }
     }
@@ -711,7 +711,7 @@ export default function Home() {
       const receipt = await transaction.wait();
 
       if (!receipt || receipt.status !== 1) {
-        throw new Error('Fund transfer transaction failed.');
+        throw new Error('Funds withdrawal transaction failed.');
       }
 
       await Promise.all([
@@ -725,7 +725,7 @@ export default function Home() {
       setTransferNarration('');
 
       setWithdrawMessage(
-        `${transferAll ? 'All charity funds transferred' : 'Fund transfer successful'} to ${recipient}. Transaction: ${transaction.hash}`
+        `${transferAll ? 'All charity funds withdrawn' : 'Funds withdrawal successful'} to ${recipient}. Transaction: ${transaction.hash}`
       );
     } catch (error) {
       console.error('Fund transfer failed:', error);
@@ -738,7 +738,7 @@ export default function Home() {
         setWithdrawMessage(
           error instanceof Error
             ? error.message
-            : 'Fund transfer failed.'
+            : 'Funds withdrawal failed.'
         );
       }
     } finally {
@@ -971,7 +971,7 @@ export default function Home() {
   function renderWithdrawalRows() {
     return withdrawals.map(item => (
       <tr key={`${item.transactionHash}-${item.logIndex}`}>
-        <td>{item.action}</td>
+        <td>{item.action === 'Full Transfer' ? 'Full Withdrawal' : 'Withdrawal'}</td>
         <td>
           {item.recipientWallet.slice(0, 6)}...
           {item.recipientWallet.slice(-4)}
@@ -1001,8 +1001,8 @@ export default function Home() {
     dashboard: 'Dashboard',
     donate: 'Make a Donation',
     donations: 'Donation History',
-    'transfer-history': 'Transfer History',
-    transfers: 'Fund Transfers',
+    'transfer-history': 'Withdrawal History',
+    transfers: 'Funds Withdrawal',
     administrators: 'Administrator Management',
   };
 
@@ -1011,7 +1011,7 @@ export default function Home() {
     donate: 'Support a meaningful cause',
     donations: 'Transparent donation records',
     'transfer-history': 'Outgoing charity fund records',
-    transfers: 'Manage outgoing charity funds',
+    transfers: 'Manage charity fund withdrawals',
     administrators: 'Manage authorized wallets',
   };
 
@@ -1067,7 +1067,7 @@ export default function Home() {
                 className={`sidebar-link ${activeSection === 'transfer-history' ? 'active' : ''}`}
                 onClick={() => navigateTo('transfer-history')}
               >
-                Transfer History
+                Withdrawal History
               </button>
             </div>
           )}
@@ -1078,7 +1078,7 @@ export default function Home() {
             onClick={() => navigateTo('transfers')}
           >
             <span className="sidebar-icon">⇄</span>
-            Fund Transfers
+            Funds Withdrawal
           </button>
 
           {isAdministrator && (
@@ -1334,10 +1334,10 @@ export default function Home() {
                   >
                     <span className="quick-action-icon">⇄</span>
                     <span>
-                      <span className="quick-action-title">Transfers</span>
+                      <span className="quick-action-title">Withdrawal History</span>
                       <br />
                       <span className="quick-action-description">
-                        Charity fund records
+                        View withdrawal records
                       </span>
                     </span>
                   </button>
@@ -1502,18 +1502,18 @@ export default function Home() {
                 <div className="section-page-heading">
                   <span className="section-kicker">ADMINISTRATOR WORKSPACE</span>
                   <div className="panel-heading">
-                    <h2>Charity Fund Transfers</h2>
+                    <h2>Funds Withdrawal</h2>
                     <span className="admin-tag">Administrator Only</span>
                   </div>
                   <p className="form-description">
-                    Transfer general funds, cause-specific funds or all
+                    Withdraw general funds, cause-specific funds or all
                     available charity funds to a destination wallet.
                   </p>
                 </div>
 
                 {!account ? (
                   <p className="error-message">
-                    Connect your administrator wallet to access fund transfers.
+                    Connect your administrator wallet to access funds withdrawal.
                   </p>
                 ) : !isAdministrator ? (
                   <p className="error-message">
@@ -1540,7 +1540,7 @@ export default function Home() {
 
                     <div className="form-group">
                       <label htmlFor="transfer-category">
-                        Select Fund to Transfer
+                        Select Fund
                       </label>
                       <select
                         id="transfer-category"
@@ -1560,7 +1560,7 @@ export default function Home() {
 
                     <div className="form-group">
                       <label htmlFor="transfer-amount">
-                        Transfer Amount (ETH)
+                        Withdrawal Amount (ETH)
                       </label>
                       <input
                         id="transfer-amount"
@@ -1578,12 +1578,12 @@ export default function Home() {
 
                     <div className="form-group">
                       <label htmlFor="transfer-narration">
-                        Transfer Narration
+                        Withdrawal Narration
                       </label>
                       <textarea
                         id="transfer-narration"
                         className="form-control"
-                        placeholder="Explain the purpose of this transfer (maximum 280 bytes)"
+                        placeholder="Explain the purpose of this withdrawal (maximum 280 bytes)"
                         value={transferNarration}
                         onChange={event =>
                           setTransferNarration(event.target.value)
@@ -1601,7 +1601,7 @@ export default function Home() {
                     >
                       {isWithdrawing
                         ? 'Processing transaction...'
-                        : 'Transfer Selected Funds'}
+                        : 'Withdraw Selected Funds'}
                     </button>
 
                     <button
@@ -1609,7 +1609,7 @@ export default function Home() {
                       className="btn btn-danger btn-full transfer-all-button"
                       onClick={() => {
                         const confirmed = window.confirm(
-                          'You are about to transfer ALL available charity funds to the destination wallet. Do you want to continue?'
+                          'You are about to withdraw ALL available charity funds to the destination wallet. Do you want to continue?'
                         );
 
                         if (confirmed) {
@@ -1620,7 +1620,7 @@ export default function Home() {
                     >
                       {isWithdrawing
                         ? 'Processing transaction...'
-                        : 'Transfer ALL Charity Funds'}
+                        : 'Withdraw ALL Charity Funds'}
                     </button>
                   </>
                 )}
@@ -1640,9 +1640,9 @@ export default function Home() {
               <div className="panel-heading">
                 <div>
                   <span className="section-kicker">TRANSPARENT RECORDS</span>
-                  <h2>Transfer History</h2>
+                  <h2>Withdrawal History</h2>
                   <div className="section-subtitle">
-                    Outgoing charity fund transfers recorded on the blockchain
+                    Outgoing charity fund withdrawals recorded on the blockchain
                   </div>
                 </div>
 
@@ -1662,13 +1662,13 @@ export default function Home() {
                 </div>
               ) : withdrawalHistoryLoading ? (
                 <div className="loading-state">
-                  Loading transfer history...
+                  Loading withdrawal history...
                 </div>
               ) : withdrawalHistoryError ? (
                 <div className="error-message">{withdrawalHistoryError}</div>
               ) : withdrawals.length === 0 ? (
                 <div className="empty-state">
-                  No transfers recorded yet.
+                  No withdrawals recorded yet.
                 </div>
               ) : (
                 <div className="table-wrapper">
@@ -1689,7 +1689,7 @@ export default function Home() {
               )}
 
               <p className="table-note">
-                Showing the latest five transfer records.
+                Showing the latest five withdrawal records.
               </p>
             </section>
           )}

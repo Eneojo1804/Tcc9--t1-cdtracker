@@ -1,83 +1,206 @@
+# Charity Donation Tracker
 
-# CharityChain — Charity Donation Tracker
+A blockchain-based charity donation platform built to provide transparent donation tracking and secure charity fund management. The application connects a web interface to a Solidity smart contract deployed on the Ethereum Sepolia test network, with a backend and database for recording and retrieving donation information.
 
-A transparent, blockchain-powered charity donation tracker built as a capstone project for the **Tech Crush Cohort 9 Bootcamp**. CharityChain enables donors to contribute ETH directly to dedicated charity funds on-chain and verify real-time balances, donation history, and fund transfers.
+## Project Overview
 
-**Live Demo:** [https://tcc9-t1-cdtracker.vercel.app/](https://tcc9-t1-cdtracker.vercel.app/)
+The Charity Donation Tracker allows users to connect their Ethereum wallets, donate to a charity smart contract, and view donation activity. Authorized administrators can manage charity funds through the smart contract.
 
----
+The project combines blockchain technology with a web application backend and database to support transparent and traceable charity fund management.
 
 ## Features
-- **Web3 Wallet Integration:** Connect and disconnect Ethereum wallets seamlessly on the Sepolia Testnet.
-- **Dedicated Charity Funds:** Track live on-chain balances across five targeted causes:
-  - ◎ General Charity Fund
-  - 💧 Clean Water Initiative
-  - 📚 Rural Education Fund
-  - 🏥 Hospital Building Projects
-  - 🌱 Reforestation & Climate Action
-- **Direct On-Chain Donations:** Send ETH contributions directly to the shared charity smart contract with instant blockchain verification.
-- **Privacy Toggle & Live Accounting:** Show or hide total charity wallet balances and individual fund allocations in real time.
-- **Donation History & Fund Transfers:** View transparent donation records and track charity fund transfers on-chain.
 
----
+### Donation Management
+- Connect an Ethereum wallet.
+- Make ETH donations to the charity smart contract.
+- Record and verify donation transactions.
+- View donation history.
 
-## Tech Stack
-- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS
-- **Web3 & Smart Contracts:** Solidity, Ethers.js
-- **Database / ORM:** Prisma
-- **Blockchain Network:** Ethereum Sepolia Testnet
-- **Deployment:** Vercel
+### Administrator Management
+- Restrict administrative operations to authorized wallets.
+- Support a maximum of three administrators.
+- Allow the primary administrator to remove administrators.
+- Protect administrative functions against unauthorized access.
 
----
+### Charity Fund Management
+- View the charity contract balance as an authorized administrator.
+- Withdraw charity funds.
+- Transfer charity funds to a specified recipient.
+- Emit smart contract events for important transactions.
 
-## Smart Contract Details
-- **Network:** Ethereum Sepolia Testnet
-- **Contract Address:** "0xf84125195a189d5c239d177c5b10b63c2776621f",`
+### Backend and Database
+- Backend API routes for donation verification and history retrieval.
+- Database integration using Prisma ORM.
+- Neon PostgreSQL database support.
+- Donation and withdrawal records stored for application history.
 
----
+## Technology Stack
 
-## How to Use (For Reviewers & Users)
-1. **Desktop:** Open [CharityChain](https://tcc9-t1-cdtracker.vercel.app/) in a browser with a Web3 wallet extension installed (such as MetaMask).
-2. **Mobile:** Open your wallet app's built-in **Browser / Explore** tab and navigate to `https://tcc9-t1-cdtracker.vercel.app/`.
-3. Switch your wallet network to **Ethereum Sepolia Testnet** (ensure you have a small amount of Sepolia test ETH).
-4. Click **Connect Wallet** in the top navigation bar to load the latest on-chain fund balances.
-5. Navigate to **Make a Donation**, select a charity fund, enter an ETH amount, and confirm the transaction in your wallet.
-6. Check **History** or **Fund Transfers** to verify recorded on-chain activity.
+| Area | Technology |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Styling | CSS |
+| Blockchain | Solidity, Ethereum Sepolia |
+| Smart Contract Development | Foundry |
+| Ethereum Integration | ethers.js |
+| Smart Contract Security | OpenZeppelin |
+| Backend | Next.js API Routes |
+| Database | PostgreSQL, Neon |
+| ORM | Prisma |
+| Deployment | Vercel |
 
----
+## Smart Contract
 
-## Local Setup & Installation
+**Contract:** `CharityDonationTracker.sol`
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Eneojo1804/Tcc9--t1-cdtracker.git
-   cd Tcc9--t1-cdtracker
-   ```
+The smart contract is located in:
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+`contracts/src/CharityDonationTracker.sol`
 
-3. **Configure environment variables:**
-   Create a `.env.local` file in the root directory and configure your contract address and database URL (if applicable):
-   ```env
-   NEXT_PUBLIC_CONTRACT_ADDRESS=your_sepolia_contract_address
-   DATABASE_URL=your_database_url
-   ```
+The contract supports:
+- Receiving charity donations.
+- Tracking donation events.
+- Managing authorized administrators.
+- Withdrawing charity funds.
+- Transferring funds to recipients.
+- Protecting sensitive operations with access control and reentrancy protection.
 
-4. **Generate Prisma client (if running locally with database):**
-   ```bash
-   npx prisma generate
-   ```
+### Contract Deployment
 
-5. **Run the development server:**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+- Network: Ethereum Sepolia
+- Contract address: `0xcae798ef46735b404c8727611f8e23affcf5fa25`
 
----
+## Project Structure
 
-## License
-Built for the **Tech Crush Cohort 9 Bootcamp** Capstone Project.
+```text
+Tcc9--t1-cdtracker/
+├── app/
+│   ├── api/
+│   └── ...
+├── contracts/
+│   ├── src/
+│   │   └── CharityDonationTracker.sol
+│   ├── script/
+│   │   └── DeployCharityDonationTracker.s.sol
+│   └── test/
+│       └── CharityDonationTracker.t.sol
+├── lib/
+│   ├── server/
+│   ├── abi/
+│   └── ...
+├── prisma/
+│   └── schema.prisma
+├── public/
+├── README.md
+└── package.json
+```
+
+## Getting Started
+
+### Prerequisites
+
+Install the following tools:
+
+- Node.js and npm
+- Git
+- Foundry
+- MetaMask or another Ethereum wallet
+- A Neon PostgreSQL database
+- An Ethereum Sepolia RPC provider
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Eneojo1804/Tcc9--t1-cdtracker.git
+cd Tcc9--t1-cdtracker
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file in the project root and configure the environment variables required by the application:
+
+```env
+DATABASE_URL="your_neon_postgresql_connection_string"
+SEPOLIA_RPC_URL="your_sepolia_rpc_url"
+CHARITY_CONTRACT_ADDRESS="your_deployed_contract_address"
+```
+
+Use your own credentials and RPC provider details. Never commit private keys, database passwords, or other secrets to GitHub.
+
+### 4. Generate the Prisma Client
+
+```bash
+npx prisma generate
+```
+
+### 5. Run Database Migrations
+
+```bash
+npx prisma migrate deploy
+```
+
+### 6. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Smart Contract Development and Testing
+
+Navigate to the contracts directory:
+
+```bash
+cd contracts
+```
+
+Install Foundry dependencies if required:
+
+```bash
+forge install
+```
+
+Run the smart contract tests:
+
+```bash
+forge test -vv
+```
+
+Build the contracts:
+
+```bash
+forge build
+```
+
+## Deployment
+
+The web application is configured for deployment through Vercel.
+
+The smart contract is deployed separately to Ethereum Sepolia using Foundry.
+
+Do not expose deployment private keys or other sensitive credentials.
+
+## Security Considerations
+
+- Administrative functions are protected by access control.
+- The primary administrator has additional administrator-management privileges.
+- Reentrancy protection is applied to sensitive fund operations.
+- Transaction verification is handled by the backend.
+- Environment variables are used to protect sensitive configuration.
+
+## Project Purpose
+
+The Charity Donation Tracker demonstrates how blockchain technology can support transparency and accountability in charitable giving by making donation transactions verifiable on a public blockchain.
+
+It combines smart contract development, frontend integration, backend API development, and database management in one application.
+
+## Author
+
+Developed as a blockchain and web application project.

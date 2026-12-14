@@ -95,7 +95,7 @@ Tcc9--t1-cdtracker/
 └── package.json
 ```
 
-## Getting Started
+A transparent, blockchain-powered charity donation tracker built as a capstone project for the **Tech Crush Cohort 9 Bootcamp**. CharityChain enables donors to contribute ETH directly to dedicated charity funds on-chain and verify real-time balances, donation history, and fund transfers.
 
 ### Prerequisites
 
